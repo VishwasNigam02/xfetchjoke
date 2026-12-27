@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 const API_URL = "https://v2.jokeapi.dev/joke/Any?type=single";
@@ -8,6 +8,16 @@ function App() {
   const [joke, setJoke] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const fetchButtonRef = useRef(null);
+
+  // Disabling the button, or removing "Try again", drops the keyboard focus.
+  // Put it back once a request ends, so keyboard users keep their place.
+  useEffect(() => {
+    const hasResult = joke || error;
+    if (hasResult && document.activeElement === document.body) {
+      fetchButtonRef.current.focus();
+    }
+  }, [joke, error]);
 
   const fetchJoke = async () => {
     setJoke(null);
@@ -40,6 +50,7 @@ function App() {
       <h1>Random Joke</h1>
       <p className="hint">Click the button to fetch a fresh one.</p>
       <button
+        ref={fetchButtonRef}
         type="button"
         className="fetch-button"
         onClick={fetchJoke}
