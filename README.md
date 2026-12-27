@@ -1,6 +1,6 @@
 # Random Joke
 
-A React app that fetches a random joke from [JokeAPI](https://v2.jokeapi.dev) when you click a button.
+A React app that fetches a random joke from the [Official Joke API](https://github.com/15Dkatz/official_joke_api) when you click a button.
 
 **Live demo:** https://xfetchjoke-puce.vercel.app
 
@@ -35,8 +35,6 @@ The app opens at http://localhost:3000. To create a production build, run `npm r
 All the logic is in `src/App.js`, and the styles are in `src/App.css`. The component keeps three pieces of state: the joke, whether a request is running, and the error message.
 
 1. A click clears the old joke or error and disables the button.
-2. The app requests `https://v2.jokeapi.dev/joke/Any?type=single`.
-3. If the request works, the joke is shown. If it fails, or the response has no joke, the error message is shown and the details are logged to the console.
+2. The app requests `https://official-joke-api.appspot.com/random_joke`.
+3. If the request works, the setup and punchline are shown. If it fails, or the response has no joke, the error message is shown and the details are logged to the console.
 4. The button is enabled again.
-
-The API picks from all its categories, so some jokes may be crude or offensive.

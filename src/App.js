@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-const API_URL = "https://v2.jokeapi.dev/joke/Any?type=single";
+const API_URL = "https://official-joke-api.appspot.com/random_joke";
 const ERROR_MESSAGE = "Could not fetch a joke. Try again.";
 
 function App() {
@@ -31,12 +31,12 @@ function App() {
         throw new Error(`Request failed with status ${response.status}`);
       }
       const data = await response.json();
-      // One-part jokes come in "joke", two-part jokes in "setup" and a punchline
-      const text = data.joke || data.setup;
+      // This API sends "setup" and "punchline"; JokeAPI sends one-part jokes in "joke"
+      const text = data.setup || data.joke;
       if (!text) {
         throw new Error("The response has no joke");
       }
-      setJoke({ text, punchline: data.punchline || data.delivery });
+      setJoke({ text, punchline: data.punchline });
     } catch (err) {
       console.error("Error fetching joke: ", err);
       setError(ERROR_MESSAGE);
